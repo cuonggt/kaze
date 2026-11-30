@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Both Inertia stubs take their dependency bumps, no majors among them ([#65](https://github.com/cuonggt/kaze/pull/65), [#66](https://github.com/cuonggt/kaze/pull/66)).
+
+  | package | from | to |
+  |---|---|---|
+  | vite | ^8.3.4 | ^8.4.0 |
+  | axios | ^1.6.4 | ^1.21.1 |
+  | lucide-react, @lucide/vue | ^1.61.0 | ^1.81.0 |
+  | @types/node | ^26.6.5 | ^26.6.11 |
+  | tailwind-merge | ^3.7.0 | ^3.7.1 |
+  | @types/react | ^19.3.0 | ^19.3.3 |
+  | vue | ^3.5.44 | ^3.5.46 |
+
+  Every one of these ranges already admitted the version it moves to, and the stubs ship no lockfile, so a fresh `npm install` was resolving to them before this. What moves is the floor each scaffolded application records.
+
+  The two pull requests these replace would have taken Vite the other way, `^8.3.4` down to `^6.4.5`. They were opened while npm's `latest` for Vite was still 6.x — Dependabot follows that tag, and the stubs had gone to 8 by hand in 1.3.0. The React stub's CI caught it, because `@vitejs/plugin-react` 6 requires Vite 8 and npm refused to resolve the pair; the Vue stub's passed, because `@vitejs/plugin-vue` 6 still accepts Vite 6, so merging it would have been a silent downgrade. Recreating both once Vite 8 held the `latest` tag produced the bumps above instead.
+
 ### Internal
 
 - CI now tests an upgrade, not just an install. A `Test Upgrade` job per stack creates a Rails application, installs the **released** gem into it, writes work of the application's own beside Kaze's, upgrades with the checkout under review, and then checks every one of those files is byte for byte what it was before running the application's test suite. No version is pinned, so it never goes stale; once a release matches the checkout the job becomes the re-run case, which is how `config/environments/test.rb` came to be emptied.
@@ -19,6 +37,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   This is the gap behind 2.2.1. The migration rewrite emptied an application's own migrations for two years, and nothing caught it because every fixture and every upgrade test held nothing but Kaze's own files — there was no one else's work there to destroy. The same blind spot covered `install_tests` copying over someone's tests and `enable_test_cache_store` truncating a config file.
 
   Eight tests use it, across the three surfaces that touch files an application already had: `install_migrations`, `install_tests` and `enable_test_cache_store`, plus the upgrade's `removable_paths` and `remove_paths`. Each was checked by mutation: restoring both 2.2.1 defects fails four of them, wiping a test directory before copying into it fails another, and a pattern that silently matches nothing fails two more.
+
+- Development dependencies: minitest `~> 5.0` → `~> 6.1` in the gemspec and 5.27.0 → 6.1.0 in `Gemfile.lock`, railties 8.1.4 → 8.1.4.1, prettier 3.9.10 → 3.10.1 ([#62](https://github.com/cuonggt/kaze/pull/62), [#64](https://github.com/cuonggt/kaze/pull/64)). `Gemfile.lock` is not shipped and development dependencies are not installed by `gem install kaze`, so this reaches contributors and CI only.
 
 
 ## [2.2.1] - 2026-10-27
