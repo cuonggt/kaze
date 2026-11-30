@@ -1,0 +1,3 @@
+packages:
+  - stubs/inertia-react-ts
+  - stubs/inertia-vue-ts
