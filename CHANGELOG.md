@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Documentation
+
+- The README's `## Upgrading` section carries a note for 2.3 ([#71](https://github.com/cuonggt/kaze/pull/71)). That section keeps one for every version that needs it, and 2.3 needed one: `@vueuse/core` 15 raises the Vue stack's Node floor to 22.12, which [#70](https://github.com/cuonggt/kaze/pull/70) recorded in the installation section for new projects while an application upgrading an existing Vue stack read nothing about Node at all.
+
 ## [2.3.0] - 2026-11-30
 
 ### Changed
