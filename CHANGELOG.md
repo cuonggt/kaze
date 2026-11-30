@@ -34,6 +34,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
   The two pull requests these replace would have taken Vite the other way, `^8.3.4` down to `^6.4.5`. They were opened while npm's `latest` for Vite was still 6.x — Dependabot follows that tag, and the stubs had gone to 8 by hand in 1.3.0. The React stub's CI caught it, because `@vitejs/plugin-react` 6 requires Vite 8 and npm refused to resolve the pair; the Vue stub's passed, because `@vitejs/plugin-vue` 6 still accepts Vite 6, so merging it would have been a silent downgrade. Recreating both once Vite 8 held the `latest` tag produced the bumps above instead.
 
+### Documentation
+
+- The README names a Node prerequisite for the first time ([#70](https://github.com/cuonggt/kaze/pull/70)). Both Inertia stacks have always needed Node — `kaze install` runs a package install and a Vite build for them, with pnpm or yarn when the application already has that lockfile and npm otherwise — while the installation section spoke only of Ruby. `@vueuse/core` 15 is what made the floor worth stating: vite 8 and both of its plugins ask for `^20.19.0 || >=22.12.0`, and vueuse narrows the Vue stack to `>=22`, so Vue needs Node 22.12 or newer while React is also happy on 20.19. The Hotwire stack needs no Node at all.
+
 ### Internal
 
 - `typescript` stays at `^5.9.3` in the Vue stub, and the gap to the React stub's `^7.0.2` is a standing constraint rather than drift. The second major Dependabot holds back was meant to close that gap in this pass. It cannot, and the reason is already in the repository's own history: the Vue stub *was* on `^7.0.2`, from [#25](https://github.com/cuonggt/kaze/pull/25) until [#30](https://github.com/cuonggt/kaze/pull/30) put it back to 5, with nothing recorded at the time to say why.
