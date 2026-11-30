@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-30
+
 ### Changed
 
 - The Vue stub moves to `@vueuse/core` 15, `^12.8.2` → `^15.1.0` ([#69](https://github.com/cuonggt/kaze/pull/69)). This is one of the two majors `.github/dependabot.yml` keeps out of automated pull requests, so it is the install-and-build pass that comment asks for.
@@ -340,7 +342,8 @@ Together these take a freshly scaffolded Inertia application from seven npm advi
 
 Releases before 1.0.0 are not catalogued here. See the [tags](https://github.com/cuonggt/kaze/tags) for their history.
 
-[Unreleased]: https://github.com/cuonggt/kaze/compare/v2.2.1...HEAD
+[Unreleased]: https://github.com/cuonggt/kaze/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/cuonggt/kaze/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/cuonggt/kaze/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/cuonggt/kaze/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/cuonggt/kaze/compare/v2.1.0...v2.1.1
