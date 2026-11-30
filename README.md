@@ -140,6 +140,8 @@ An upgrade can bring migrations with it, so run them afterwards:
 bin/rails db:prepare
 ```
 
+Upgrading to 2.3 raises the Node floor on the Vue stack: `@vueuse/core` 15 declares `node >= 22`, which together with Vite 8's `^20.19.0 || >=22.12.0` leaves 22.12 or newer. Node 20 no longer covers that stack, so move Node before you move Kaze. The React stack is unaffected and still builds on 20.19.
+
 Upgrading to 2.2 in particular adds the columns two factor authentication needs. Until they are applied, the settings page and the login challenge are reading columns the database does not have.
 
 Upgrading from 1.x to 2.x matters on the React stack in particular: `tsc` typechecks every file under `app/javascript`, so the old `Pages/Profile/Edit.tsx` fails the build until it is gone.
