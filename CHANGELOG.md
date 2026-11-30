@@ -40,6 +40,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Development dependencies: minitest `~> 5.0` → `~> 6.1` in the gemspec and 5.27.0 → 6.1.0 in `Gemfile.lock`, railties 8.1.4 → 8.1.4.1, prettier 3.9.10 → 3.10.1 ([#62](https://github.com/cuonggt/kaze/pull/62), [#64](https://github.com/cuonggt/kaze/pull/64)). `Gemfile.lock` is not shipped and development dependencies are not installed by `gem install kaze`, so this reaches contributors and CI only.
 
+- The root `pnpm-lock.yaml` catches up with the stub manifests, which clears a high `follow-redirects` advisory (1.16.1, patched in 1.16.2; the refreshed lockfile resolves 1.16.3). Dependabot updates the two stub `package.json` files but not this lockfile, so it still described axios 1.20.0 — and through it the vulnerable `follow-redirects` — after [#65](https://github.com/cuonggt/kaze/pull/65) and [#66](https://github.com/cuonggt/kaze/pull/66) had moved both stubs to axios `^1.21.1`. Nothing shipped was affected: `spec.files` leaves the lockfile out, the stubs carry none of their own, and no workflow installs from it.
+
+  `pnpm-workspace.yaml` is new, and is what makes the refresh possible. The lockfile has carried importers for `.` and both stub directories since [#22](https://github.com/cuonggt/kaze/pull/22), where Dependabot's own regeneration added them, but nothing in the repository ever declared that workspace — so a plain `pnpm install` would prune both stub importers and shrink the lockfile to prettier alone. The file states what the lockfile already assumed, and `pnpm install --frozen-lockfile` now passes across all three projects.
+
 
 ## [2.2.1] - 2026-10-27
 
