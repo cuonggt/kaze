@@ -37,6 +37,14 @@ gem install kaze
 
 Kaze is tested against Rails 8.1 on Ruby 3.4. Rails 8.0 is not supported: ActiveSupport 8.0 passes a `quirks_mode:` option to `JSON.generate` that the `json` gem removed in version 3, which breaks session cookies and `js-routes` in any application built on it. The incompatibility is fixed in Rails 8.1.
 
+The two Inertia stacks also need [Node](https://nodejs.org), since `kaze install` runs a package install and a Vite build for them — with pnpm or yarn when your application already has that lockfile, and npm otherwise. mise installs it alongside Ruby:
+
+```
+mise use -g node@22
+```
+
+Vite 8 asks for Node `^20.19.0 || >=22.12.0` in both stacks, and the Vue stack narrows that further: its `@vueuse/core` 15 requires `>=22`, so Vue needs Node 22.12 or newer while React is also happy on 20.19. The Hotwire stack needs no Node at all — it carries no npm dependencies, and Kaze builds its CSS with `tailwindcss-rails`.
+
 Then, you may create a new Rails application:
 
 ```
