@@ -11,7 +11,7 @@
     "@lucide/vue": "^1.81.0",
     "@types/node": "^26.6.11",
     "@vitejs/plugin-vue": "^6.0.10",
-    "@vueuse/core": "^12.8.2",
+    "@vueuse/core": "^15.1.0",
     "axios": "^1.21.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
